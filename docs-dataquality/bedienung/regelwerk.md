@@ -113,6 +113,135 @@ Felder dort gefüllt sind, und schlägt daraus passende Regeln vor.
   Regel entsprechend markiert. Solche Regeln können nie erfüllt werden und lassen sich
   hier direkt entfernen.
 
+## Regelwerk aus dem Bestand vorschlagen
+
+Über **„Aus Bestand vorschlagen“** misst Data Quality je Objekttyp, bei wie vielen
+Objekten jedes Feld gefüllt ist, und schlägt daraus Regeln vor. Das passt, wenn niemand
+genau weiß, welche Felder in der Umgebung tatsächlich gepflegt werden, zum Beispiel bei
+der Ersteinrichtung.
+
+| Weg | Passt, wenn |
+|---|---|
+| **Aus Objekt lernen** | Sie ein Objekt kennen, das vorbildlich gepflegt ist. |
+| **Aus Bestand vorschlagen** | Sie erst sehen möchten, was im Bestand üblich ist. |
+
+Die Messung liest nur. Am Regelwerk ändert sich erst etwas, wenn Sie die Vorschläge
+übernehmen und anschließend speichern.
+
+### Schritt 1: Objekttypen wählen
+
+1. Im Regelwerk auf **„Aus Bestand vorschlagen“** klicken.
+2. Die Liste zeigt alle Objekttypen mit ihrer Objektzahl, die größten zuerst. Gibt es
+   für einen Objekttyp schon Regeln, steht ihre Anzahl daneben.
+3. Vorausgewählt sind alle Objekttypen mit mindestens **10 Objekten**. Wählen Sie ab,
+   was Sie nicht betrachten möchten.
+4. **„Vorschläge ermitteln“** klicken. Die Objekttypen werden nacheinander gemessen, der
+   Fortschritt steht unten links.
+
+Objekttypen mit weniger als 10 Objekten tragen den Hinweis **„zu wenig Daten“** und
+lassen sich nicht auswählen: Bei so wenigen Objekten sagt ein Füllgrad nichts aus.
+Nutzen Sie dort [„Aus Objekt lernen“](#regelwerk-aus-einem-objekt-lernen).
+Beziehungsobjekte erscheinen nicht in der Liste.
+
+### Schritt 2: Vorschläge prüfen
+
+Je Objekttyp sehen Sie die Felder nach Füllgrad gegliedert. Hinter jedem Feld stehen
+der Füllgrad in Prozent und die Zahl der Objekte, zum Beispiel „66,7 % (56 / 84)“.
+
+| Abschnitt | Füllgrad | Vorausgewählt |
+|---|---|---|
+| **Meist gepflegt** | 80 % bis unter 100 % | ja, höchstens 10 je Objekttyp |
+| **Immer gefüllt** | 100 % | nein |
+| **Teilweise gepflegt** | 30 % bis unter 80 % | nein |
+| **Von Vorlagen empfohlen, aber kaum gepflegt** | unter 30 % | nein |
+| **Selten gepflegt** | unter 30 % | nein, Abschnitt ist eingeklappt |
+
+Felder, die bei keinem Objekt gefüllt sind, werden nicht vorgeschlagen. Ihre Anzahl
+steht unter der Liste. Welche Kategorien ganz ungenutzt sind, zeigt die
+[Kategorie-Nutzung](./analysen.md).
+
+Das Häkchen bedeutet: Für dieses Feld soll eine Regel entstehen. Hinweise an einer
+Zeile:
+
+- **„bereits im Regelwerk“**: Die Regel gibt es schon. Die Zeile ist fest angehakt und
+  wird nicht doppelt angelegt.
+- **„Genauso gepflegt: …“**: Diese Felder sind bei genau denselben Objekten gefüllt wie
+  das vorgeschlagene, etwa der Garantiezeitraum und seine Einheit. Vorgeschlagen wird
+  nur eines davon, damit dieselbe Lücke nicht mehrfach zählt.
+- **„Vorlage: …“**: Eine mitgelieferte Vorlage verlangt dieses Feld für den
+  Objekttyp. Die Vorlagen finden Sie im Regelwerk unter „Template importieren“.
+
+**Warum „Immer gefüllt“ nicht vorausgewählt ist:** Eine Regel auf einem Feld, das bei
+allen Objekten gefüllt ist, schlägt heute nie an. Sie hebt nur den Erfüllungsgrad.
+Sinnvoll ist sie, wenn Sie künftige Lücken bemerken möchten.
+
+**Warum es den Abschnitt zu den Vorlagen gibt:** Ein niedriger Füllgrad heißt nicht,
+dass ein Feld unwichtig ist. Felder, die eine Vorlage verlangt, stehen deshalb in einem
+eigenen Abschnitt, auch wenn sie kaum oder gar nicht gepflegt sind.
+
+### Wirkung der Auswahl
+
+Über den Vorschlägen eines Objekttyps steht, was Ihre Auswahl bewirkt, zum Beispiel:
+„Auswahl: 4 neue Regeln mit zusammen 37 Lücken. Erfüllungsgrad dieses Objekttyps: heute
+82,5 %, mit der Auswahl voraussichtlich 79,1 %.“ Die Zeile rechnet bei jedem Häkchen
+neu.
+
+Der Wert von heute stammt aus der letzten Auswertung. Der voraussichtliche Wert ist
+eine Näherung. Den genauen Erfüllungsgrad sehen Sie nach dem Speichern und einer neuen
+Auswertung.
+
+### Wo fehlt es?
+
+Bei Feldern, die nur bei einem Teil der Objekte gefüllt sind, öffnet **„Wo fehlt es?“**
+eine Aufteilung des Füllgrads:
+
+- **Nach CMDB-Status**
+- **Nach Standort**: die acht größten Standorte einzeln, der Rest als „weitere
+  Standorte“
+- **Nach Alter des Objekts**: jünger als 1 Jahr, 1 bis 3 Jahre, älter als 3 Jahre,
+  gerechnet ab dem Erstellungsdatum
+
+Eine Aufteilung erscheint nur, wenn es darin mindestens zwei Gruppen gibt.
+
+Fehlt ein Feld fast nur bei einzelnen CMDB-Status, etwa bei Geräten im Lager, schlägt
+Data Quality vor, diese Status von der Auswertung auszunehmen. Der Hinweis nennt die
+Status und den Füllgrad, der ohne diese Objekte bliebe. Mit **„Diese Status von der
+Auswertung ausnehmen“** wird der Auswertungs-Filter des Objekttyps im Editor angepasst.
+
+:::note Der Filter gilt für den ganzen Objekttyp
+Der Auswertungs-Filter wirkt auf **alle** Regeln des Objekttyps, nicht nur auf das
+eine Feld. Objekte mit den ausgenommenen Status werden nach dem Speichern gar nicht
+mehr ausgewertet.
+:::
+
+Für Standort und Alter gibt es keinen Filtervorschlag. Die beiden Aufteilungen dienen
+nur der Einschätzung.
+
+### Schritt 3: Übernehmen und speichern
+
+1. **„In den Editor übernehmen“** klicken. Die gewählten Regeln stehen jetzt im Editor,
+   die betroffenen Objekttypen sind aufgeklappt.
+2. Regeln prüfen und bei Bedarf anpassen.
+3. **Speichern**. Erst jetzt gelten die neuen Regeln und ein angepasster
+   Auswertungs-Filter.
+
+Mit **„Zurück“** gelangen Sie zur Auswahl der Objekttypen, mit **„Abbrechen“**
+schließen Sie den Dialog ohne Änderung.
+
+**Gut zu wissen:**
+
+- **Füllgrad ist nicht Wichtigkeit.** Importe füllen Felder oft flächendeckend, ohne
+  dass jemand sie pflegt. Prüfen Sie vor allem den Abschnitt „Meist gepflegt“, bevor
+  Sie übernehmen.
+- Gemessen werden dieselben Objekte wie bei der Auswertung. Ein bestehender
+  Auswertungs-Filter und Ausnahmen gelten also auch hier.
+- Bei **mehrwertigen Kategorien** wird „mindestens ein Eintrag“ vorgeschlagen, für
+  einzelne Felder darin „mindestens ein Eintrag gefüllt“.
+- Felder, die i-doit selbst füllt, werden nicht vorgeschlagen, zum Beispiel das
+  Änderungsdatum.
+- Kategorien, die dem Objekttyp nicht zugewiesen sind, bleiben außen vor.
+- Bestehende Regeln bleiben unverändert. Der Dialog fügt nur hinzu und entfernt nichts.
+
 ## Analyse (Drill-Down)
 
 Aus jeder Liste lässt sich per Klick auf einen Objekttyp die **Detail-Analyse** öffnen.
