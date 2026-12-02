@@ -14,6 +14,9 @@ Die Startseite zeigt:
 - KPI-Kacheln: Anzahl Regeln, geprüfte Objekte, Verstöße, Trend (Differenz zum Vortag).
 - **Trend-Chart** über die täglichen Snapshots. Über die **Zeitraum-Auswahl** (Pills
   **7 / 30 / 90 / 365 Tage**) lässt sich der dargestellte Verlaufs-Zeitraum umschalten.
+  Die waagerechte Achse ist eine Zeitachse: Der Abstand zweier Punkte entspricht dem
+  Abstand ihrer Tage. Jeder Punkt ist eine Auswertung, Datum und Wert zeigt der Tooltip.
+  Liegen zwischen zwei Auswertungen Tage ohne Auswertung, ist die Linie dort gestrichelt.
 - **Compliance nach Team/Gruppe** — eine Sektion, die den Compliance-Stand je
   verantwortlicher Gruppe bzw. je Team aufschlüsselt. So lässt sich erkennen, welcher
   Bereich den größten Nachholbedarf hat.

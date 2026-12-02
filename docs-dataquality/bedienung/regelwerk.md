@@ -53,6 +53,13 @@ betroffenen Regeln werden einzeln benannt.
 andere bereits einschließt — etwa ein geforderter Wert neben „muss gepflegt sein".
 Gespeichert wird trotzdem.
 
+Beide Meldungen nennen in Klammern die Objekttypen, bei denen der Befund liegt, zum
+Beispiel „Kontaktzuweisung › Rolle (Client, Server)“.
+
+Überflüssige Regeln sehen Sie schon vor dem Speichern: Die Regel trägt im Editor das
+Kennzeichen **„überflüssig“**, und im Kopf des Objekttyps steht ihre Anzahl. Entfernen
+Sie die gekennzeichnete Regel über das Kreuz am Zeilenende.
+
 ## Eigene Sprachkonstanten
 
 Benennen Sie Kategorien oder Felder über eigene Sprachkonstanten, zeigt Data Quality
@@ -134,7 +141,8 @@ Die Messung liest nur. Am Regelwerk ändert sich erst etwas, wenn Sie die Vorsch
 2. Die Liste zeigt alle Objekttypen mit ihrer Objektzahl, die größten zuerst. Gibt es
    für einen Objekttyp schon Regeln, steht ihre Anzahl daneben.
 3. Vorausgewählt sind alle Objekttypen mit mindestens **10 Objekten**. Wählen Sie ab,
-   was Sie nicht betrachten möchten.
+   was Sie nicht betrachten möchten. Mit **„Alle abwählen“** und **„Alle auswählen“**
+   über der Liste geht das in einem Schritt.
 4. **„Vorschläge ermitteln“** klicken. Die Objekttypen werden nacheinander gemessen, der
    Fortschritt steht unten links.
 
@@ -151,10 +159,15 @@ der Füllgrad in Prozent und die Zahl der Objekte, zum Beispiel „66,7 % (56 / 
 | Abschnitt | Füllgrad | Vorausgewählt |
 |---|---|---|
 | **Meist gepflegt** | 80 % bis unter 100 % | ja, höchstens 10 je Objekttyp |
-| **Immer gefüllt** | 100 % | nein |
+| **Immer gefüllt** | 100 % | nein, Abschnitt ist eingeklappt |
 | **Teilweise gepflegt** | 30 % bis unter 80 % | nein |
 | **Von Vorlagen empfohlen, aber kaum gepflegt** | unter 30 % | nein |
 | **Selten gepflegt** | unter 30 % | nein, Abschnitt ist eingeklappt |
+
+Eingeklappte Abschnitte öffnen Sie mit **„anzeigen“**. Der Name des Objekttyps bleibt
+beim Scrollen oben stehen, zusammen mit der Zahl der gewählten Regeln und den Verweisen
+**„Alle auswählen“** und **„Alle abwählen“** für diesen Objekttyp. „Alle auswählen“ wählt
+nur, was gerade sichtbar ist, also keine eingeklappten Abschnitte.
 
 Felder, die bei keinem Objekt gefüllt sind, werden nicht vorgeschlagen. Ihre Anzahl
 steht unter der Liste. Welche Kategorien ganz ungenutzt sind, zeigt die
@@ -171,13 +184,31 @@ Zeile:
 - **„Vorlage: …“**: Eine mitgelieferte Vorlage verlangt dieses Feld für den
   Objekttyp. Die Vorlagen finden Sie im Regelwerk unter „Template importieren“.
 
-**Warum „Immer gefüllt“ nicht vorausgewählt ist:** Eine Regel auf einem Feld, das bei
-allen Objekten gefüllt ist, schlägt heute nie an. Sie hebt nur den Erfüllungsgrad.
-Sinnvoll ist sie, wenn Sie künftige Lücken bemerken möchten.
+**Warum „Immer gefüllt“ eingeklappt ist:** Eine Regel auf einem Feld, das bei allen
+Objekten gefüllt ist, schlägt heute nie an. Sie hebt nur den Erfüllungsgrad. Sinnvoll
+ist sie, wenn Sie künftige Lücken bemerken möchten.
 
 **Warum es den Abschnitt zu den Vorlagen gibt:** Ein niedriger Füllgrad heißt nicht,
 dass ein Feld unwichtig ist. Felder, die eine Vorlage verlangt, stehen deshalb in einem
 eigenen Abschnitt, auch wenn sie kaum oder gar nicht gepflegt sind.
+
+### Einen bestimmten Wert verlangen
+
+Bei Auswahlfeldern genügt „ausgefüllt“ oft nicht. Für die Kontaktzuweisung wollen Sie
+zum Beispiel nicht irgendeine Rolle, sondern einen Kontakt mit der Rolle
+**Administrator**. Solche Felder tragen die Zeile **„Bestimmten Wert verlangen:“** mit
+dem Feldnamen als Verweis.
+
+Ein Klick darauf zeigt die Werte, die im Bestand vorkommen, mit der Zahl der Objekte,
+die sie tragen, die häufigsten zuerst. Jeder angehakte Wert ergibt eine eigene Regel:
+
+- In **mehrwertigen Kategorien** entsteht „Mindestens ein Eintrag mit Wert“. Sie
+  können mehrere Werte wählen, etwa Administrator und Benutzer. Das ergibt zwei Regeln.
+- In **einwertigen Kategorien** entsteht „Bestimmter Wert“. Hier ist nur ein Wert
+  wählbar. Er ersetzt die Regel „ausgefüllt“ für dieses Feld.
+
+Angeboten werden höchstens die zwölf häufigsten Werte. Regeln für seltenere Werte legen
+Sie wie gewohnt im Editor an.
 
 ### Wirkung der Auswahl
 
@@ -239,8 +270,48 @@ schließen Sie den Dialog ohne Änderung.
   einzelne Felder darin „mindestens ein Eintrag gefüllt“.
 - Felder, die i-doit selbst füllt, werden nicht vorgeschlagen, zum Beispiel das
   Änderungsdatum.
+- **Ja/Nein-Felder** werden nicht vorgeschlagen, zum Beispiel „Primär“ in der
+  Kontaktzuweisung oder „Aktiv“ in der Hostadresse. Sie haben immer einen Wert.
+  „Ausgefüllt“ hieße dort in Wahrheit „steht auf Ja“. Wer das prüfen möchte, legt die
+  Regel bewusst im Editor an.
 - Kategorien, die dem Objekttyp nicht zugewiesen sind, bleiben außen vor.
 - Bestehende Regeln bleiben unverändert. Der Dialog fügt nur hinzu und entfernt nichts.
+
+## Prüfungen nach Kategorie zuordnen
+
+Der Regel-Editor ist nach Objekttypen gegliedert. Wenn Sie ein Feld für viele
+Objekttypen prüfen möchten, etwa die Rolle in der Kontaktzuweisung, geht das über die
+Kategoriesicht schneller.
+
+1. Öffnen Sie **Data Quality → Regelwerk** und klicken Sie auf
+   **„Nach Kategorie zuordnen“**.
+2. Wählen Sie links die **Kategorie**. Die Suche filtert die Liste. Unter jedem Namen
+   steht, wie vielen Objekttypen die Kategorie zugeordnet ist und wie viele davon schon
+   Regeln für sie tragen.
+3. Wählen Sie rechts das **Feld**. Bei mehrwertigen Kategorien ist
+   **„Mindestens ein Eintrag vorhanden“** vorbelegt.
+4. Die Liste zeigt alle Objekttypen, denen die Kategorie zugeordnet ist, mit der Zahl
+   ihrer Objekte. Ein Häkchen bedeutet: Für diesen Objekttyp wird das Feld geprüft.
+   Vorhandene Regeln sind bereits angehakt.
+5. Setzen oder entfernen Sie Häkchen. **„Alle auswählen“** und **„Alle abwählen“**
+   wirken auf die gerade sichtbaren Objekttypen, also auch auf das Ergebnis der Suche.
+6. **„In den Editor übernehmen“** trägt die Änderungen in den Editor ein. Der Dialog
+   bleibt offen, sodass Sie gleich das nächste Feld oder die nächste Kategorie
+   bearbeiten können.
+7. Schließen Sie den Dialog und **speichern** Sie das Regelwerk.
+
+Welche Regel entsteht, hängt von der Kategorie ab:
+
+| Auswahl | Regel |
+|---|---|
+| Feld in einer einwertigen Kategorie | muss ausgefüllt sein |
+| Feld in einer mehrwertigen Kategorie | mindestens ein Eintrag ausgefüllt |
+| „Mindestens ein Eintrag vorhanden“ | mindestens 1 Eintrag |
+
+Ein entferntes Häkchen nimmt **alle** Regeln heraus, die für diesen Objekttyp auf dem
+Feld liegen, auch solche mit bestimmtem Wert. Trägt ein Objekttyp auf dem Feld eine
+andere Regelart, steht das in der Zeile. Andere Regelarten legen Sie weiterhin im Editor
+an.
 
 ## Analyse (Drill-Down)
 
